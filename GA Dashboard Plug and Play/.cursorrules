@@ -1,0 +1,79 @@
+# Google Analytics Dashboard - Cursor AI Rules
+
+## Project Context
+This is a Google Analytics dashboard built with Next.js 13+, TypeScript, and Tailwind CSS. It features natural language queries, automated email reports, and multiple analytics views.
+
+## Technology Stack
+- Next.js 13+ with App Router
+- TypeScript with strict type checking
+- Tailwind CSS for styling
+- Recharts for data visualization
+- React Hook Form for forms
+- NextAuth.js for authentication
+- Google Analytics Data API
+- SendGrid for email delivery
+- OpenAI for natural language processing
+
+## Code Style Guidelines
+- Use TypeScript with strict mode enabled
+- Prefer arrow functions over function declarations
+- Use functional React components with hooks
+- Implement proper error boundaries and loading states
+- Use descriptive variable and function names
+- Add JSDoc comments for complex functions
+- Follow React best practices (avoid prop drilling, use proper key props)
+
+## File Organization
+- Place React components in `/components` organized by feature
+- API routes go in `/app/api` following RESTful conventions
+- Utility functions and services in `/lib`
+- Type definitions in `/types`
+- Keep components small and focused on single responsibility
+
+## UI/UX Guidelines
+- Implement mobile-first responsive design
+- Follow accessibility guidelines (WCAG 2.1)
+- Use consistent spacing and typography (Tailwind classes)
+- Implement proper loading states and error handling
+- Ensure all interactive elements have proper focus states
+- Use semantic HTML elements
+
+## Performance Best Practices
+- Implement proper caching for API responses
+- Use React.memo for expensive components
+- Implement virtualization for large data sets
+- Optimize images with Next.js Image component
+- Use dynamic imports for code splitting
+- Implement proper error boundaries
+
+## Security Guidelines
+- Never expose API keys in client-side code
+- Validate all user inputs on both client and server
+- Use environment variables for sensitive configuration
+- Implement proper CORS policies
+- Use HTTPS in production
+- Sanitize data before displaying to prevent XSS
+
+## API Integration Patterns
+- Use proper error handling for all external API calls
+- Implement retry logic for failed requests
+- Cache frequently requested data
+- Use React Query for server state management
+- Handle rate limiting gracefully
+- Implement proper loading and error states
+
+## Testing Approach
+- Write unit tests for utility functions
+- Test API endpoints with proper mocking
+- Implement integration tests for critical user flows
+- Test accessibility with screen readers
+- Perform cross-browser testing
+- Test responsive design on various devices
+
+## Development Workflow
+- Use conventional commit messages
+- Run type checking before commits
+- Format code with Prettier
+- Lint code with ESLint
+- Test functionality before pushing
+- Document any complex business logic

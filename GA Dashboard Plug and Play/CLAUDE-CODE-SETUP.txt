@@ -1,0 +1,255 @@
+CLAUDE CODE SETUP FOR GA DASHBOARD
+
+WHAT IS CLAUDE CODE?
+====================
+
+Claude Code is Anthropic's official CLI tool that brings Claude AI directly to your terminal. It's like having an expert developer pair programming with you, understanding your entire project context and helping you build features step-by-step.
+
+Benefits for This Project:
+- Understands the full Google Analytics dashboard codebase
+- Provides step-by-step implementation guidance
+- Helps debug issues as they arise
+- Generates code that follows project patterns
+- Can explain complex analytics concepts
+
+INSTALLATION
+============
+
+Method 1: NPM Installation (Recommended)
+-----------------------------------------
+1. Open terminal in your project folder
+2. Install globally:
+   npm install -g @anthropic/claude-cli
+
+3. Verify installation:
+   claude --version
+
+Method 2: Direct Download
+-------------------------
+If NPM installation fails:
+1. Download from: https://github.com/anthropics/claude-cli
+2. Follow platform-specific installation instructions
+3. Add to your system PATH
+
+AUTHENTICATION SETUP
+=====================
+
+1. Get Claude API Key
+---------------------
+- Go to: https://console.anthropic.com
+- Sign up or log in with your email
+- Navigate to "API Keys" section
+- Click "Create Key"
+- Name it: "GA Dashboard Development"
+- Copy the API key (starts with sk-ant-)
+
+2. Configure Claude Code
+------------------------
+In your terminal, run:
+claude configure
+
+When prompted:
+- API Key: Paste your Claude API key
+- Model: Choose claude-3-sonnet (recommended for development)
+- Max tokens: 4000 (good balance of cost and functionality)
+
+3. Test Installation
+--------------------
+claude chat "Hello! Can you help me with a Google Analytics dashboard?"
+
+You should receive a helpful response from Claude.
+
+PROJECT INTEGRATION
+===================
+
+Create Claude Configuration File
+---------------------------------
+In your project root, create claude-config.json:
+
+{
+  "project_name": "Google Analytics Dashboard",
+  "description": "AI-powered analytics dashboard with Next.js, TypeScript, and natural language queries",
+  "context": {
+    "framework": "Next.js 13+ with App Router",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS",
+    "apis": ["Google Analytics 4", "SendGrid", "OpenAI"],
+    "features": [
+      "Dashboard with charts and metrics",
+      "Natural language analytics queries", 
+      "Automated email reporting",
+      "Multiple report types",
+      "OAuth authentication"
+    ]
+  },
+  "preferences": {
+    "code_style": "Functional components with TypeScript",
+    "error_handling": "Comprehensive with user-friendly messages",
+    "testing": "Unit tests for utilities, integration tests for APIs"
+  }
+}
+
+CLAUDE CODE WORKFLOW
+=====================
+
+Basic Commands
+--------------
+
+1. Start a Development Session:
+   claude dev
+
+2. Ask Questions:
+   claude chat "How does the analytics service fetch data?"
+
+3. Generate Code:
+   claude generate "Create a new chart component for conversion rates"
+
+4. Debug Issues:
+   claude debug "I'm getting a TypeScript error in analytics.ts"
+
+5. Code Review:
+   claude review components/dashboard/MetricsCard.tsx
+
+Advanced Usage
+--------------
+
+1. Project Analysis:
+   claude analyze --files="lib/analytics.ts,components/dashboard/*"
+
+2. Generate Documentation:
+   claude docs --component="components/dashboard/MetricsCard.tsx"
+
+3. Refactor Code:
+   claude refactor --file="lib/analytics.ts" --pattern="extract-utilities"
+
+4. Add Features:
+   claude feature "Add dark mode toggle to the dashboard"
+
+DASHBOARD-SPECIFIC PROMPTS
+===========================
+
+Getting Started
+---------------
+claude chat "I'm new to this codebase. Can you explain the project structure and main components?"
+
+Understanding Analytics
+-----------------------
+claude chat "Explain how the Google Analytics integration works and how data flows from API to dashboard"
+
+Adding Features
+---------------
+claude chat "I want to add a new metric to the dashboard. Walk me through the process step by step"
+
+Debugging
+---------
+claude chat "My authentication isn't working. Here's the error: [paste error]. How do I fix it?"
+
+Optimization
+------------
+claude chat "How can I optimize the dashboard performance for large datasets?"
+
+Customization
+-------------
+claude chat "Help me customize the email report template to match my brand colors"
+
+EXAMPLE DEVELOPMENT SESSION
+============================
+
+Starting a New Feature:
+1. claude chat "I want to add a conversion funnel visualization to the dashboard"
+2. Claude provides step-by-step plan
+3. claude generate "Create the funnel chart component with Recharts"
+4. Test the component
+5. claude chat "Add this component to the dashboard page with proper TypeScript types"
+6. claude review "Review my funnel component for best practices"
+
+Debugging Workflow:
+1. Encounter an error
+2. claude debug "Getting this error: [paste full error message]"
+3. Claude analyzes the error and suggests fixes
+4. Apply the suggested fix
+5. claude chat "Explain why this error occurred and how to prevent it"
+
+INTEGRATION WITH CURSOR
+========================
+
+Using Both Tools Together:
+1. Use Cursor for everyday coding and file management
+2. Use Claude Code for complex problem-solving and architecture decisions
+3. Claude Code provides detailed explanations, Cursor provides quick implementations
+4. Both understand your project context
+
+Workflow Example:
+1. Ask Claude Code: "How should I structure a new analytics report component?"
+2. Claude provides architecture guidance
+3. Use Cursor AI to implement the specific component code
+4. Use Claude Code to review and optimize the implementation
+
+BEST PRACTICES
+==============
+
+For This Dashboard Project:
+---------------------------
+1. Always mention you're working on a "Google Analytics dashboard" in prompts
+2. Reference specific files and components when asking questions
+3. Ask for explanations of complex analytics concepts
+4. Use Claude for architectural decisions, Cursor for implementation
+5. Request step-by-step guidance for multi-part features
+
+Effective Prompting:
+-------------------
+- Be specific about what you want to achieve
+- Provide context about your current progress
+- Ask for explanations along with code
+- Request best practices and alternatives
+- Mention any constraints or requirements
+
+Cost Management:
+----------------
+- Use shorter prompts for simple questions
+- Batch related questions together
+- Use claude-3-haiku for simple tasks to save costs
+- Set monthly usage alerts in the Anthropic console
+
+TROUBLESHOOTING
+===============
+
+Installation Issues:
+-------------------
+- Node.js version conflicts: Use Node 18+
+- Permission errors: Run with sudo (Mac/Linux) or as administrator (Windows)
+- PATH issues: Restart terminal after installation
+
+Authentication Problems:
+-----------------------
+- Invalid API key: Double-check the key starts with sk-ant-
+- Network issues: Check firewall settings
+- Expired key: Generate a new key from console.anthropic.com
+
+Usage Issues:
+------------
+- Context too long: Break down complex questions
+- Rate limiting: Wait between requests or upgrade plan
+- Poor responses: Provide more specific context about your project
+
+ADVANCED FEATURES
+=================
+
+Custom Commands:
+---------------
+Create aliases for common tasks:
+alias ga-debug="claude debug --context='Google Analytics dashboard'"
+alias ga-feature="claude feature --project='GA Dashboard'"
+
+Project Templates:
+-----------------
+Save common prompts as templates:
+claude template save "analytics-component" "Create a new analytics component with TypeScript types, error handling, and loading states"
+
+Integration Scripts:
+-------------------
+Create npm scripts that use Claude Code:
+"claude-review": "claude review --all-components",
+"claude-docs": "claude docs --generate-readme"
+
+This setup gives you the full power of Claude AI directly in your development workflow, specifically optimized for building and extending your Google Analytics dashboard!
